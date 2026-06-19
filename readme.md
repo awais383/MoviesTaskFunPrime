@@ -2,6 +2,20 @@
 
 Scrapes movie listings from MyDramaList into Postgres, then serves them through a JWT-protected FastAPI backend.
 
+## Requirements
+
+- Python 3.10+
+- PostgreSQL running locally
+
+## Testing the API
+
+Open **http://127.0.0.1:8000/docs**, click **Authorize**, enter your `ADMIN_USERNAME` 'admin' and password 'admin123'— all protected endpoints will work automatically.
+
+Or via Postman:
+1. `POST /auth/login` with form-data `username` and `password`
+2. Copy the returned `access_token`
+3. Add header `Authorization: Bearer <token>` to protected requests
+
 ## Tech Stack
 
 - **Scraper:** requests + BeautifulSoup
